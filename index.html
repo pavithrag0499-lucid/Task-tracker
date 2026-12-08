@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pavithra’s Task Tracker</title>
+<meta name="description" content="Personal daily task tracker with Today, Pending and Done lists.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<header>
+  <div><h1>Pavithra’s Task Tracker</h1><div class="date" id="date"></div></div>
+  <div class="prog"><div class="bar"><i id="fill"></i></div><small id="ptxt"></small></div>
+</header>
+<form id="f" class="row">
+  <input type="text" id="t" placeholder="Add a task" aria-label="Task name" autocomplete="off">
+  <input type="text" id="c" list="cats" placeholder="Category (API, Report…)" aria-label="Category" autocomplete="off">
+  <datalist id="cats"></datalist>
+  <select id="p" aria-label="Priority"><option value="high">High</option><option value="med" selected>Medium</option><option value="low">Low</option></select>
+  <select id="w" aria-label="List"><option value="today">Today</option><option value="pending">Pending</option></select>
+  <button class="add" type="submit">Add task</button>
+</form>
+<div class="row">
+  <input type="search" id="q" placeholder="Search tasks" aria-label="Search tasks">
+  <select id="fc" aria-label="Filter by category"><option value="">All categories</option></select>
+  <button class="chip" id="srt" type="button" aria-pressed="false">Sort by priority</button>
+  <button class="chip" id="thm" type="button">Switch theme</button>
+</div>
+<div class="cols">
+  <section id="today"><h2>Today <span class="n"></span></h2><ul></ul></section>
+  <section id="pending"><h2>Pending <span class="n"></span></h2><ul></ul></section>
+  <section id="done"><h2>Done <span class="n"></span></h2><ul></ul></section>
+</div>
+<div class="foot">
+  <button class="chip" id="clr" type="button">Clear done tasks</button>
+  <button class="chip" id="rst" type="button">Start a new day</button>
+  <button class="chip" id="bak" type="button">Backup / restore</button>
+  <span class="hint">Drag tasks between lists. Double-click a task to edit it. Click a tag to filter.</span>
+</div>
+<div id="box"><textarea id="ta" aria-label="Backup data"></textarea><div class="row"><button class="chip" id="imp" type="button">Restore from this text</button></div><div class="hint">Copy this text to keep a backup. Paste saved text here and restore to bring tasks back.</div></div>
+</main>
+<div id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button">Undo</button></div>
+<script src="js/app.js"></script>
+</body>
+</html>
